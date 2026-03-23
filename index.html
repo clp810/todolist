@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoList | 今天要做什么？</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="hero">
+        <p class="hero-sub">PLAN. FOCUS. DONE.</p>
+        <h1>待办清单</h1>
+        <p class="hero-desc">把想做的事写下来，一件件完成。数据会自动保存在浏览器本地。</p>
+      </header>
+
+      <section class="card input-card">
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <label for="todo-input" class="sr-only">输入待办事项</label>
+          <input id="todo-input" name="todo" type="text" maxlength="120" placeholder="例如：完成项目首页设计" required />
+          <button type="submit">添加</button>
+        </form>
+        <p id="error-text" class="error-text" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="filters" role="tablist" aria-label="筛选事项">
+          <button class="filter-btn active" data-filter="all" type="button">全部</button>
+          <button class="filter-btn" data-filter="active" type="button">进行中</button>
+          <button class="filter-btn" data-filter="completed" type="button">已完成</button>
+        </div>
+        <button id="clear-completed" class="ghost-btn" type="button">清除已完成</button>
+      </section>
+
+      <section class="card list-card">
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      </section>
+
+      <footer class="status-bar">
+        <span id="count-left">0 项待完成</span>
+      </footer>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="check-wrap">
+          <input type="checkbox" class="todo-check" />
+          <span class="check-icon"></span>
+        </label>
+        <span class="todo-text"></span>
+        <button class="icon-btn edit-btn" type="button" aria-label="编辑">编辑</button>
+        <button class="icon-btn delete-btn" type="button" aria-label="删除">删除</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
